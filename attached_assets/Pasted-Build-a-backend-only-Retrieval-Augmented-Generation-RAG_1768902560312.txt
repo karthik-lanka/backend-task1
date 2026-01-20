@@ -1,0 +1,123 @@
+Build a backend-only Retrieval Augmented Generation (RAG) API service in Python using FastAPI.
+
+User flow requirements:
+
+User uploads a raw file (PDF, TXT, or DOCX)
+
+Backend extracts text from the file
+
+Backend chunks the extracted text (chunk size ~1000 chars, overlap ~150)
+
+Backend generates embeddings for each chunk using my embedding model (Gemini embeddings)
+
+Backend stores chunk embeddings + metadata into my vector DB (Pinecone)
+
+User sends a question to the API
+
+Backend embeds the question
+
+Backend retrieves relevant chunks from vector DB (top_k = 5)
+
+Backend sends retrieved chunks + question to Gemini to generate the final answer
+
+Backend returns the answer as JSON
+
+Technical requirements:
+
+Framework: FastAPI
+
+Language: Python 3.10+
+
+Use async endpoints
+
+Use Pydantic for models
+
+No frontend/UI — backend only
+
+Must be testable via Postman
+
+Must expose 2 endpoints:
+
+Endpoint #1 (upload):
+
+POST /rag/upload
+Body type: multipart/form-data
+Fields:
+  - file (binary file)
+  - optional: doc_id (text)
+
+
+Response example:
+
+{
+  "status": "indexed",
+  "chunks": 38,
+  "doc_id": "auto-generated-or-user-provided"
+}
+
+
+Endpoint #2 (query):
+
+POST /rag/query
+Body type: JSON
+Fields:
+  - question: string
+  - doc_id: string (filters chunks from that document)
+
+
+Response example:
+
+{
+  "answer": "...",
+  "context": "...",
+  "source_chunks": [...]
+}
+
+
+Other requirements:
+
+Use Pinecone for vector storage
+
+Use Gemini API for embeddings + LLM generation
+
+Store metadata (text + doc_id)
+
+Allow multiple documents to be uploaded (must filter by doc_id on query)
+
+Add PDF extraction using PyPDF2
+
+Add TXT support (just decode raw bytes)
+
+Add DOCX extraction using docx2txt
+
+Include /docs Swagger auto-docs (FastAPI default)
+
+Include requirements.txt
+
+Include instructions for how to test via Postman
+
+Do not build any frontend
+
+Do not return HTML
+
+Code must run inside Replit environment
+
+Folder structure (preferred but flexible):
+
+/main.py
+/rag/chunker.py
+/rag/embedder.py
+/rag/retriever.py
+/rag/generator.py
+/utils/pdf_reader.py
+/utils/docx_reader.py
+
+
+Environment variables to use:
+
+PINECONE_API_KEY
+PINECONE_INDEX_NAME
+GEMINI_API_KEY
+
+
+When finished, output the full working backend code (including imports, models, app definition, runner command, requirements.txt, and sample Postman usage).
