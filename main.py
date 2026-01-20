@@ -31,13 +31,18 @@ class QueryRequest(BaseModel):
 class QueryResponse(BaseModel):
     answers: List[dict]
 
-class UploadResponse(BaseModel):
+class UploadAndQueryResponse(BaseModel):
     status: str
     chunks: int
     doc_id: str
+    answers: List[dict]
 
-@app.post("/rag/upload", response_model=UploadResponse)
-async def upload_document(file: UploadFile = File(...), doc_id: Optional[str] = None):
+@app.post("/rag/upload_and_query", response_model=UploadAndQueryResponse)
+async def upload_and_query(
+    file: UploadFile = File(...), 
+    doc_id: Optional[str] = None,
+    questions: str = None  # JSON string or comma-separated list
+):
     # Determine doc_id
     if not doc_id:
         doc_id = file.filename
@@ -69,7 +74,45 @@ async def upload_document(file: UploadFile = File(...), doc_id: Optional[str] = 
     # Store in Pinecone
     index_chunks(chunks, embeddings, doc_id)
 
-    return {"status": "indexed", "chunks": len(chunks), "doc_id": doc_id}
+    # Parse questions
+    question_list = []
+    if questions:
+        try:
+            import json
+            question_list = json.loads(questions)
+        except:
+            question_list = [q.strip() for q in questions.split(",")]
+
+    # Perform queries
+    answers = []
+    for question in question_list:
+        question_embedding = embed_text(question)
+        retrieved_chunks = retrieve_chunks(question_embedding, doc_id)
+        
+        if not retrieved_chunks:
+            answers.append({
+                "question": question,
+                "answer": "No relevant context found.",
+                "context": "",
+                "source_chunks": []
+            })
+            continue
+
+        context = "\n\n".join(retrieved_chunks)
+        answer = generate_answer(question, context)
+        answers.append({
+            "question": question,
+            "answer": answer,
+            "context": context,
+            "source_chunks": retrieved_chunks
+        })
+
+    return {
+        "status": "indexed",
+        "chunks": len(chunks),
+        "doc_id": doc_id,
+        "answers": answers
+    }
 
 @app.post("/rag/query", response_model=QueryResponse)
 async def query_document(request: QueryRequest):

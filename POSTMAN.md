@@ -9,26 +9,35 @@ This guide explains how to test the RAG Backend API using Postman.
 
 ## Endpoints
 
-### 1. Upload Document
+### 1. Upload and Query (Unified Endpoint)
 
-**URL**: `POST /rag/upload`
+**URL**: `POST /rag/upload_and_query`
 **Body**: `form-data`
 
 | Key | Type | Value | Description |
 |---|---|---|---|
 | `file` | File | [Select a file] | The document to upload (PDF, DOCX, TXT) |
 | `doc_id` | Text | `my_doc_1` | (Optional) Custom ID for the document |
+| `questions` | Text | `["What is the main topic?", "Summarize it"]` | (Optional) JSON array or comma-separated questions |
 
 **Response Example**:
 ```json
 {
     "status": "indexed",
-    "chunks": 12,
-    "doc_id": "my_doc_1"
+    "chunks": 38,
+    "doc_id": "UNIT-I (JAVA).txt",
+    "answers": [
+        {
+            "question": "What is the main topic?",
+            "answer": "...",
+            "context": "...",
+            "source_chunks": [...]
+        }
+    ]
 }
 ```
 
-### 2. Query Document
+### 2. Query Existing Document
 
 **URL**: `POST /rag/query`
 **Body**: `raw` (JSON)
