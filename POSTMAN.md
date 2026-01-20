@@ -35,7 +35,10 @@ This guide explains how to test the RAG Backend API using Postman.
 
 ```json
 {
-    "question": "What is the main topic of the document?",
+    "questions": [
+        "What is the main topic of the document?",
+        "What are the key conclusions?"
+    ],
     "doc_id": "my_doc_1"
 }
 ```
@@ -43,11 +46,19 @@ This guide explains how to test the RAG Backend API using Postman.
 **Response Example**:
 ```json
 {
-    "answer": "The document discusses...",
-    "context": "Extracted context chunk 1...\n\nExtracted context chunk 2...",
-    "source_chunks": [
-        "Extracted context chunk 1...",
-        "Extracted context chunk 2..."
+    "answers": [
+        {
+            "question": "What is the main topic of the document?",
+            "answer": "The document discusses...",
+            "context": "...",
+            "source_chunks": [...]
+        },
+        {
+            "question": "What are the key conclusions?",
+            "answer": "The key conclusions are...",
+            "context": "...",
+            "source_chunks": [...]
+        }
     ]
 }
 ```

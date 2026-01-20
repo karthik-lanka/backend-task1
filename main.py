@@ -25,13 +25,11 @@ app.add_middleware(
 )
 
 class QueryRequest(BaseModel):
-    question: str
+    questions: List[str]
     doc_id: Optional[str] = None
 
 class QueryResponse(BaseModel):
-    answer: str
-    context: str
-    source_chunks: List[str]
+    answers: List[dict]
 
 class UploadResponse(BaseModel):
     status: str
@@ -75,24 +73,35 @@ async def upload_document(file: UploadFile = File(...), doc_id: Optional[str] = 
 
 @app.post("/rag/query", response_model=QueryResponse)
 async def query_document(request: QueryRequest):
-    # Embed question
-    question_embedding = embed_text(request.question)
+    results = []
+    for question in request.questions:
+        # Embed question
+        question_embedding = embed_text(question)
 
-    # Retrieve chunks
-    retrieved_chunks = retrieve_chunks(question_embedding, request.doc_id)
+        # Retrieve chunks
+        retrieved_chunks = retrieve_chunks(question_embedding, request.doc_id)
 
-    if not retrieved_chunks:
-        return {"answer": "No relevant context found.", "context": "", "source_chunks": []}
+        if not retrieved_chunks:
+            results.append({
+                "question": question,
+                "answer": "No relevant context found.",
+                "context": "",
+                "source_chunks": []
+            })
+            continue
 
-    # Generate answer
-    context = "\n\n".join(retrieved_chunks)
-    answer = generate_answer(request.question, context)
+        # Generate answer
+        context = "\n\n".join(retrieved_chunks)
+        answer = generate_answer(question, context)
 
-    return {
-        "answer": answer,
-        "context": context,
-        "source_chunks": retrieved_chunks
-    }
+        results.append({
+            "question": question,
+            "answer": answer,
+            "context": context,
+            "source_chunks": retrieved_chunks
+        })
+
+    return {"answers": results}
 
 if __name__ == "__main__":
     uvicorn.run("main:app", host="0.0.0.0", port=5000, reload=True)
