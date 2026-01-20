@@ -1,0 +1,6 @@
+This is a sample document for testing the Retrieval Augmented Generation (RAG) backend.
+The capital of France is Paris. 
+The Eiffel Tower is located in Paris. 
+The population of Paris is about 2 million people.
+The primary language spoken in France is French.
+This document provides basic information for testing purposes.
