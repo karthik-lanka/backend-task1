@@ -1,0 +1,410 @@
+UNIT-I
+
+ 1. Procedural Programming :
+
+Definition: A programming paradigm based on procedures or routines (functions) to operate on data. It uses a step-by-step approach where tasks are broken into sequences of instructions.
+Key Concepts:
+Functions for modularity.
+Sequence, selection (if/else), and iteration (loops).
+Global and local variables for data handling.
+
+Example (C):
+c
+Copy code
+#include <stdio.h>
+
+// Function declaration
+void greet() {
+    printf("Hello, World!\n");
+}
+
+int main() {
+    greet(); // Function call
+    return 0;
+}
+
+2. Modular Programming :
+
+Definition: A paradigm where the program is divided into separate, independent modules. Each module has a specific responsibility and can be compiled separately.
+Key Concepts:
+Code reusability and readability.
+Modules communicate through well-defined interfaces.
+Focus on separation of concerns.
+
+Example (Python):
+Module 1 (math_operations.py):
+
+python
+Copy code
+def add(a, b):
+    return a + b
+
+def subtract(a, b):
+    return a - b
+Main Script (main.py):
+
+python
+Copy code
+from math_operations import add, subtract
+
+print("Addition:", add(5, 3))
+print("Subtraction:", subtract(5, 3))
+
+3. Object-Oriented Programming (OOP) :
+
+Definition: A paradigm where the program is organized around objects and data rather than functions and logic. It leverages concepts like encapsulation, inheritance, and polymorphism.
+Key Concepts:
+Classes and objects.
+Methods and attributes.
+Inheritance, polymorphism, abstraction, and encapsulation.
+
+Example (Java):
+java
+Copy code
+class Animal {
+    String name;
+
+    Animal(String name) {
+        this.name = name;
+    }
+
+    void speak() {
+        System.out.println(name + " makes a sound.");
+    }
+}
+
+class Dog extends Animal {
+    Dog(String name) {
+        super(name);
+    }
+
+    void speak() {
+        System.out.println(name + " barks.");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Animal animal = new Animal("Generic Animal");
+        animal.speak();
+
+        Dog dog = new Dog("Rex");
+        dog.speak();
+    }
+}
+
+4. Generic Programming 
+
+Definition: A paradigm focused on creating reusable and type-independent code using templates or generics.
+Key Concepts:
+Code works for any data type.
+Reduce code duplication.
+Prominent in languages like C++, Java, and Rust.
+
+Example (C++ with Templates):
+cpp
+Copy code
+#include <iostream>
+using namespace std;
+
+template <typename T>
+T add(T a, T b) {
+    return a + b;
+}
+
+int main() {
+    cout << "Addition (int): " << add(5, 3) << endl;       // Integers
+    cout << "Addition (double): " << add(5.5, 3.3) << endl; // Doubles
+    return 0;
+}
+
+Java Basics : 
+
+
+1. History and Evolution of Java
+
+Developed By: Sun Microsystems in 1991, led by James Gosling.
+Initial Purpose: Java was originally designed for interactive television and named Oak.
+Renamed: In 1995, renamed to Java after the coffee consumed during development.
+
+Core Design Goals:
+Platform independence (write once, run anywhere).
+Simplicity and object-oriented nature.
+Secure, robust, and multi-threaded.
+
+Evolution:
+Java 1.0 (1996): Introduced Applets.
+Java 2 (1998): Added Swing, Collections.
+Java 5 (2004): Introduced Generics, Enhanced for-loop.
+Modern Java (Java 8 to Java 20+): Lambda expressions, Streams API, Pattern matching, Records, and enhanced scalability.
+
+2. Overview of Java
+
+Object-Oriented: Organized around objects.
+Platform Independence: Uses Java Virtual Machine (JVM) to run bytecode on any device.
+Simple and Secure: Strong memory management and absence of pointers.
+Key Features:
+Multi-threading
+Automatic garbage collection
+Rich standard library
+Structure of a Simple Java Program
+java
+
+Copy code
+public class HelloWorld {
+    public static void main(String[] args) {
+        System.out.println("Hello, World!"); // Output
+    }
+}
+
+3. Data Types
+
+Java has two types of data types:
+
+Primitive Types:
+Integer: byte, short, int, long.
+Floating Point: float, double.
+Character: char.
+Boolean: boolean.
+Data Type	Size
+byte    	1 byte	
+int	        4 byte
+float	        4 bytes	
+char	        2 bytes	
+boolean	        1 bit
+
+Non-Primitive Types:
+
+Examples: Strings, Arrays, Classes.
+
+4. Variables and Arrays
+
+Variables: Used to store data.
+
+Syntax: <data_type> <variable_name> = <value>;
+Example:
+java
+Copy code
+int age = 25;
+String name = "John";
+Arrays: A collection of elements of the same type.
+
+Syntax: <data_type>[] <array_name> = new <data_type>[size];
+Example:
+java
+Copy code
+int[] numbers = {1, 2, 3, 4, 5};
+System.out.println(numbers[2]); // Output: 3
+
+5. Operators
+Operators in Java manipulate data or variables.
+
+Categories:
+
+Arithmetic Operators: +, -, *, /, %
+Relational Operators: >, <, >=, <=, ==, !=
+Logical Operators: &&, ||, !
+Bitwise Operators: &, |, ^, ~, <<, >>
+Assignment Operators: =, +=, -=, *=, /=
+Unary Operators: ++, --
+Example:
+java
+Copy code
+int a = 10, b = 5;
+System.out.println(a + b); // Output: 15
+System.out.println(a > b); // Output: true
+System.out.println(a && b); // Output: true (logical AND)
+6. Control Statements
+Control statements allow Java programs to make decisions or iterate over data.
+
+Types:
+Decision-Making:
+
+if, else if, else, switch.
+Example:
+java
+Copy code
+int age = 18;
+if (age >= 18) {
+    System.out.println("Eligible to vote.");
+} else {
+    System.out.println("Not eligible to vote.");
+}
+Loops:
+
+For Loop: Iterates a fixed number of times.
+java
+Copy code
+for (int i = 0; i < 5; i++) {
+    System.out.println(i);
+}
+While Loop: Iterates while a condition is true.
+java
+Copy code
+int i = 0;
+while (i < 5) {
+    System.out.println(i);
+    i++;
+}
+Do-While Loop: Executes at least once.
+java
+Copy code
+int i = 0;
+do {
+    System.out.println(i);
+    i++;
+} while (i < 5);
+Jump Statements:
+
+break: Exits a loop or block.
+continue: Skips the current iteration.
+
+
+Introduction to Classes
+
+A class is a blueprint for creating objects. It defines properties (fields) and behaviors (methods) that its objects will have. This concept is a core aspect of object-oriented programming (OOP).
+
+1. Structures in C (Comparison with Classes)
+
+In C, structures (struct) are used to group related data. However, they lack the features of classes, such as encapsulation, inheritance, or methods. Here's how structures compare to classes:
+
+Feature	Structures in C	Classes in Java
+Data Only	Can only hold data.	Can hold data and methods.
+Access Control	No access specifiers.	Supports public, private, etc.
+Inheritance	Not supported.	Supported.
+Encapsulation	No built-in support.	Built-in support.
+Example: Structure in C
+c
+Copy code
+#include <stdio.h>
+
+struct Student {
+    int id;
+    char name[50];
+};
+
+int main() {
+    struct Student s1 = {1, "John"};
+    printf("ID: %d, Name: %s\n", s1.id, s1.name);
+    return 0;
+}
+Equivalent Class in Java
+java
+Copy code
+class Student {
+    int id;
+    String name;
+}
+2. Class Fundamentals
+
+A class in Java is a user-defined data type. It contains:
+
+Fields (attributes): Variables that store the object's state.
+Methods: Functions that define the object's behavior.
+Constructors: Special methods to initialize objects.
+Syntax:
+java
+Copy code
+class ClassName {
+    // Fields
+    DataType fieldName;
+
+    // Methods
+    ReturnType methodName() {
+        // Method body
+    }
+}
+Example:
+java
+Copy code
+class Car {
+    String model;  // Field
+    int year;      // Field
+
+    // Method
+    void displayInfo() {
+        System.out.println("Model: " + model + ", Year: " + year);
+    }
+}
+3. Objects
+
+An object is an instance of a class. It represents a real-world entity with state (fields) and behavior (methods).
+
+Creating an Object:
+java
+Copy code
+ClassName obj = new ClassName();
+Example:
+java
+Copy code
+public class Main {
+    public static void main(String[] args) {
+        Car car = new Car();  // Creating an object
+        car.model = "Toyota"; // Assigning field values
+        car.year = 2022;
+        car.displayInfo();    // Calling a method
+    }
+}
+4. Methods
+
+A method is a block of code that performs a specific task. Methods define the behaviors of objects.
+
+Types of Methods:
+Instance Methods: Operate on instance fields.
+Static Methods: Belong to the class and don't require an object.
+Example:
+java
+Copy code
+class Calculator {
+    // Instance Method
+    int add(int a, int b) {
+        return a + b;
+    }
+
+    // Static Method
+    static int subtract(int a, int b) {
+        return a - b;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Calculator calc = new Calculator();
+        System.out.println("Addition: " + calc.add(5, 3));         // Instance method
+        System.out.println("Subtraction: " + Calculator.subtract(5, 3)); // Static method
+    }
+}
+5. Object Reference Variables
+
+An object reference variable holds the memory address of an object. It does not store the object itself but a reference to it.
+
+Key Points:
+Multiple reference variables can refer to the same object.
+Modifying the object via one reference affects all references.
+Example:
+java
+Copy code
+class Person {
+    String name;
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Person p1 = new Person(); // Object creation
+        p1.name = "Alice";
+
+        Person p2 = p1; // Reference copy
+        System.out.println(p2.name); // Output: Alice
+
+        p2.name = "Bob";
+        System.out.println(p1.name); // Output: Bob (shared reference)
+    }
+}
+
+Summary : 
+
+Structures in C: Hold related data but lack methods and OOP features.
+Classes: Blueprints for creating objects; contain fields and methods.
+Objects: Instances of classes, representing real-world entities.
+Methods: Define the behaviors of objects.
+Object Reference Variables: Store the address of an object, enabling shared access.

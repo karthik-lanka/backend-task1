@@ -1,39 +1,54 @@
-modules = ["nodejs-20", "web", "postgresql-16"]
-run = "npm run dev"
-hidden = [".config", ".git", "generated-icon.png", "node_modules", "dist"]
+modules = ["python-3.10"]
 
-[nix]
-channel = "stable-24_05"
+run = "uvicorn server.main:app --host 0.0.0.0 --port 5000"
+
+[env]
+PORT = "5000"
 
 [[ports]]
 localPort = 5000
 externalPort = 80
 
+[nix]
+channel = "stable-24_05"
+
+[workflows]modules = ["python-3.10"]
+
+run = "uvicorn server.main:app --host 0.0.0.0 --port 5000"
+
+hidden = [".config", ".git", "node_modules", "dist"]
+
 [env]
 PORT = "5000"
 
-[deployment]
-deploymentTarget = "autoscale"
-run = ["node", "./dist/index.cjs"]
-build = ["npm", "run", "build"]
+[[ports]]
+localPort = 5000
+externalPort = 80
+
+[nix]
+channel = "stable-24_05"
 
 [workflows]
-runButton = "Project"
+runButton = "Backend"
 
 [[workflows.workflow]]
-name = "Project"
+name = "Backend"
+author = "agent"
 mode = "parallel"
-author = "agent"
-
-[[workflows.workflow.tasks]]
-task = "workflow.run"
-args = "Start application"
-
-[[workflows.workflow]]
-name = "Start application"
-author = "agent"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "npm run dev"
+args = "uvicorn server.main:app --host 0.0.0.0 --port 5000"
+waitForPort = 5000
+
+runButton = "Backend"
+
+[[workflows.workflow]]
+name = "Backend"
+author = "agent"
+mode = "parallel"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "uvicorn server.main:app --host 0.0.0.0 --port 5000"
 waitForPort = 5000

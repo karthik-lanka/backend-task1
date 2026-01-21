@@ -4,8 +4,31 @@ This guide explains how to test the RAG Backend API using Postman.
 
 ## Prerequisites
 
-- The backend server should be running on port 5000.
-- Ensure no Node.js processes are interfering with port 5000.
+- Python dependencies installed:
+
+  ```bash
+  pip install -r requirements.txt
+  ```
+
+- Environment variables set (or `environment.env` created) with:
+
+  ```env
+  GEMINI_API_KEY=...
+  PINECONE_API_KEY=...
+  PINECONE_INDEX_NAME=task1
+  ```
+
+- Backend server running locally on port `5000`:
+
+  ```bash
+  uvicorn main:app --reload --host 0.0.0.0 --port 5000
+  ```
+
+  or on Windows PowerShell:
+
+  ```powershell
+  .\run.ps1
+  ```
 
 ## Endpoints
 
@@ -17,8 +40,8 @@ This guide explains how to test the RAG Backend API using Postman.
 | Key | Type | Value | Description |
 |---|---|---|---|
 | `file` | File | [Select a file] | The document to upload (PDF, DOCX, TXT) |
-| `doc_id` | Text | `my_doc_1` | (Optional) Custom ID for the document |
-| `questions` | Text | `["What is the main topic?", "Summarize it"]` | (Optional) JSON array or comma-separated questions |
+| `doc_id` | Text | `my_doc_1` | (Optional) Custom ID for the document; if omitted, the filename is used |
+| `questions` | Text | `["What is the main topic?", "Summarize it"]` or `What is the main topic?,Summarize it` | (Optional) JSON array string or comma-separated questions. If omitted, the endpoint only indexes the document. |
 
 **Response Example**:
 ```json
@@ -77,5 +100,10 @@ This guide explains how to test the RAG Backend API using Postman.
 If you see HTML code starting with `<!DOCTYPE html>` in Postman, it means a frontend dev server is still running and intercepting your request.
 
 **Solution:**
-1. In the Replit shell, run: `pkill -f node`
-2. Restart your Python server: `python main.py` or `sh run.sh`
+1. Make sure no Node/Vite dev server is running on port 5000.
+2. Start the Python backend only using:
+
+   ```bash
+   uvicorn main:app --reload --host 0.0.0.0 --port 5000
+   ```
+
